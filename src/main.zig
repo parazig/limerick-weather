@@ -70,6 +70,13 @@ pub fn main() !void {
     try out.interface.print("========================================\n", .{});
 
     const hourly = weather.value.hourly;
+    if (hourly.time.len != hourly.temperature_2m.len or
+        hourly.time.len != hourly.weathercode.len or
+        hourly.time.len != hourly.wind_speed_10m.len or
+        hourly.time.len != hourly.wind_direction_10m.len)
+    {
+        return error.MalformedResponse;
+    }
     const count = @min(hourly.time.len, 24);
 
     var i: usize = 0;
